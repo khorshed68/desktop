@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.mybank.controllers.CreateAccountController" 
+            stylesheets="@../css/style.css">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="10">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="💼 My Bank" styleClass="sidebar-title"/>
+            <Label text="Account Management System" styleClass="sidebar-subtitle"/>
+            
+            <Separator styleClass="sidebar-separator">
+                <VBox.margin>
+                    <Insets top="20" bottom="20"/>
+                </VBox.margin>
+            </Separator>
+            
+            <Button text="🏠 Dashboard" styleClass="sidebar-button" onAction="#showDashboard" maxWidth="Infinity"/>
+            <Button text="➕ Create Account" styleClass="sidebar-button,active" onAction="#showCreateAccount" maxWidth="Infinity"/>
+            <Button text="💰 Deposit Money" styleClass="sidebar-button" onAction="#showDeposit" maxWidth="Infinity"/>
+            <Button text="💳 Withdraw Money" styleClass="sidebar-button" onAction="#showWithdraw" maxWidth="Infinity"/>
+            <Button text="🔄 Transfer Funds" styleClass="sidebar-button" onAction="#showTransfer" maxWidth="Infinity"/>
+            <Button text="💵 Check Balance" styleClass="sidebar-button" onAction="#showCheckBalance" maxWidth="Infinity"/>
+            <Button text="📊 Transaction History" styleClass="sidebar-button" onAction="#showTransactionHistory" maxWidth="Infinity"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Label text="© 2025 My Bank System" styleClass="sidebar-footer"/>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox styleClass="main-content" spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            
+            <Label text="Create New Account" styleClass="page-title"/>
+            <Label text="Fill in the details to open a new bank account" styleClass="page-subtitle"/>
+            
+            <!-- Form Card -->
+            <VBox styleClass="form-card" spacing="20" maxWidth="500">
+                <padding>
+                    <Insets top="40" right="40" bottom="40" left="40"/>
+                </padding>
+                
+                <!-- Account Number -->
+                <VBox spacing="8">
+                    <Label text="Account Number" styleClass="form-label"/>
+                    <TextField fx:id="accountNumberField" promptText="Enter account number" styleClass="form-input"/>
+                </VBox>
+                
+                <!-- Owner Name -->
+                <VBox spacing="8">
+                    <Label text="Account Owner Name" styleClass="form-label"/>
+                    <TextField fx:id="ownerNameField" promptText="Enter full name" styleClass="form-input"/>
+                </VBox>
+                
+                <!-- Initial Deposit -->
+                <VBox spacing="8">
+                    <Label text="Initial Deposit Amount" styleClass="form-label"/>
+                    <TextField fx:id="initialDepositField" promptText="Enter amount (can be 0)" styleClass="form-input"/>
+                </VBox>
+                
+                <!-- Buttons -->
+                <HBox spacing="15" alignment="CENTER">
+                    <VBox.margin>
+                        <Insets top="20"/>
+                    </VBox.margin>
+                    <Button text="Create Account" styleClass="primary-button" onAction="#handleCreateAccount" prefWidth="180"/>
+                    <Button text="Clear Form" styleClass="secondary-button" onAction="#handleClearForm" prefWidth="120"/>
+                </HBox>
+                
+                <!-- Status Label -->
+                <Label fx:id="statusLabel" styleClass="status-label" wrapText="true" alignment="CENTER"/>
+            </VBox>
+        </VBox>
+    </center>
+    
+</BorderPane>

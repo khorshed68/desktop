@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.mybank.controllers.CheckBalanceController" 
+            stylesheets="@../css/style.css">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="10">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="💼 My Bank" styleClass="sidebar-title"/>
+            <Label text="Account Management System" styleClass="sidebar-subtitle"/>
+            
+            <Separator styleClass="sidebar-separator">
+                <VBox.margin>
+                    <Insets top="20" bottom="20"/>
+                </VBox.margin>
+            </Separator>
+            
+            <Button text="🏠 Dashboard" styleClass="sidebar-button" onAction="#showDashboard" maxWidth="Infinity"/>
+            <Button text="➕ Create Account" styleClass="sidebar-button" onAction="#showCreateAccount" maxWidth="Infinity"/>
+            <Button text="💰 Deposit Money" styleClass="sidebar-button" onAction="#showDeposit" maxWidth="Infinity"/>
+            <Button text="💳 Withdraw Money" styleClass="sidebar-button" onAction="#showWithdraw" maxWidth="Infinity"/>
+            <Button text="🔄 Transfer Funds" styleClass="sidebar-button" onAction="#showTransfer" maxWidth="Infinity"/>
+            <Button text="💵 Check Balance" styleClass="sidebar-button,active" onAction="#showCheckBalance" maxWidth="Infinity"/>
+            <Button text="📊 Transaction History" styleClass="sidebar-button" onAction="#showTransactionHistory" maxWidth="Infinity"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Label text="© 2025 My Bank System" styleClass="sidebar-footer"/>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox styleClass="main-content" spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            
+            <Label text="Check Account Balance" styleClass="page-title"/>
+            <Label text="View your current account balance" styleClass="page-subtitle"/>
+            
+            <!-- Form Card -->
+            <VBox styleClass="form-card" spacing="20" maxWidth="500">
+                <padding>
+                    <Insets top="40" right="40" bottom="40" left="40"/>
+                </padding>
+                
+                <!-- Account Number -->
+                <VBox spacing="8">
+                    <Label text="Account Number" styleClass="form-label"/>
+                    <TextField fx:id="accountNumberField" promptText="Enter account number" styleClass="form-input"/>
+                </VBox>
+                
+                <!-- Check Button -->
+                <HBox spacing="15" alignment="CENTER">
+                    <VBox.margin>
+                        <Insets top="10"/>
+                    </VBox.margin>
+                    <Button text="Check Balance" styleClass="primary-button" onAction="#handleCheckBalance" prefWidth="180"/>
+                </HBox>
+                
+                <!-- Balance Display Card -->
+                <VBox fx:id="balanceCard" styleClass="balance-card" spacing="10" alignment="CENTER" visible="false" managed="false">
+                    <VBox.margin>
+                        <Insets top="20"/>
+                    </VBox.margin>
+                    <padding>
+                        <Insets top="30" right="30" bottom="30" left="30"/>
+                    </padding>
+                    
+                    <Label text="Account Details" styleClass="balance-title"/>
+                    <Separator prefWidth="200"/>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label text="Account Number:" styleClass="balance-label"/>
+                        <Label fx:id="accountNumberLabel" styleClass="balance-value"/>
+                    </HBox>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label text="Owner Name:" styleClass="balance-label"/>
+                        <Label fx:id="ownerNameLabel" styleClass="balance-value"/>
+                    </HBox>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label text="Current Balance:" styleClass="balance-label"/>
+                        <Label fx:id="balanceLabel" styleClass="balance-amount"/>
+                    </HBox>
+                </VBox>
+                
+                <!-- Status Label -->
+                <Label fx:id="statusLabel" styleClass="status-label" wrapText="true" alignment="CENTER"/>
+            </VBox>
+        </VBox>
+    </center>
+    
+</BorderPane>

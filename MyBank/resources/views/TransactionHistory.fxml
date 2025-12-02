@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.mybank.controllers.TransactionHistoryController" 
+            stylesheets="@../css/style.css">
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250" spacing="10">
+            <padding>
+                <Insets top="30" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="💼 My Bank" styleClass="sidebar-title"/>
+            <Label text="Account Management System" styleClass="sidebar-subtitle"/>
+            
+            <Separator styleClass="sidebar-separator">
+                <VBox.margin>
+                    <Insets top="20" bottom="20"/>
+                </VBox.margin>
+            </Separator>
+            
+            <Button text="🏠 Dashboard" styleClass="sidebar-button" onAction="#showDashboard" maxWidth="Infinity"/>
+            <Button text="➕ Create Account" styleClass="sidebar-button" onAction="#showCreateAccount" maxWidth="Infinity"/>
+            <Button text="💰 Deposit Money" styleClass="sidebar-button" onAction="#showDeposit" maxWidth="Infinity"/>
+            <Button text="💳 Withdraw Money" styleClass="sidebar-button" onAction="#showWithdraw" maxWidth="Infinity"/>
+            <Button text="🔄 Transfer Funds" styleClass="sidebar-button" onAction="#showTransfer" maxWidth="Infinity"/>
+            <Button text="💵 Check Balance" styleClass="sidebar-button" onAction="#showCheckBalance" maxWidth="Infinity"/>
+            <Button text="📊 Transaction History" styleClass="sidebar-button,active" onAction="#showTransactionHistory" maxWidth="Infinity"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Label text="© 2025 My Bank System" styleClass="sidebar-footer"/>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox styleClass="main-content" spacing="20">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            
+            <Label text="Transaction History" styleClass="page-title"/>
+            <Label text="View all your banking transactions" styleClass="page-subtitle"/>
+            
+            <!-- Filter Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Filter by Account:" styleClass="form-label"/>
+                <TextField fx:id="accountFilterField" promptText="Enter account number (optional)" styleClass="form-input" prefWidth="200"/>
+                <Button text="Show Transactions" styleClass="primary-button" onAction="#handleShowTransactions"/>
+                <Button text="Show All" styleClass="secondary-button" onAction="#handleShowAll"/>
+            </HBox>
+            
+            <!-- Table -->
+            <TableView fx:id="transactionTable" styleClass="transaction-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                    <TableColumn fx:id="accountColumn" text="Account Number" prefWidth="150"/>
+                    <TableColumn fx:id="typeColumn" text="Transaction Type" prefWidth="250"/>
+                    <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+                    <TableColumn fx:id="dateColumn" text="Date & Time" prefWidth="180"/>
+                </columns>
+            </TableView>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" styleClass="status-label" wrapText="true"/>
+        </VBox>
+    </center>
+    
+</BorderPane>
